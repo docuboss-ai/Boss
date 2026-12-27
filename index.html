@@ -3,12 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>박성미 디지털 명함</title>
+<title>박성미 | 기후대응센터 공동대표</title>
 <meta property="og:type" content="website">
-<meta property="og:title" content="박성미 디지털 명함">
-<meta property="og:description" content="기후대응센터 공동대표 · 김대중재단 AI위원회 상임부위원장 · 엑시온그룹 상무이사">
-<meta property="og:image" content="https://docuboss-ai.github.io/Boss/og-image.jpg">
+<meta property="og:title" content="박성미 | 기후대응센터 공동대표">
+<meta property="og:description" content="기후대응센터 공동대표 · AI·기후·미디어 다큐멘터리 감독 및 기획자">
+<meta property="og:image" content="https://docuboss-ai.github.io/Boss/og-cack.jpg">
 <meta property="og:url" content="https://docuboss-ai.github.io/Boss/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="박성미 | 기후대응센터 공동대표">
+<meta name="twitter:description" content="기후대응센터 공동대표 · AI·기후·미디어 다큐멘터리 감독 및 기획자">
+<meta name="twitter:image" content="https://docuboss-ai.github.io/Boss/og-cack.jpg">
 <style>
 /*
   Visual directions considered:
@@ -1344,14 +1348,30 @@ modal.addEventListener("click", e => {
   if (e.target === modal) modal.classList.remove("open");
 });
 
-// Restore last viewed tab on this device only
+const DEFAULT_CARD = "cack";
+const CARD_URLS = {
+  cack: "/Boss/",
+  djf: "/Boss/djf/",
+  exion: "/Boss/exion/"
+};
+const syncUrlForCard = (k) => {
+  try {
+    if (location.hostname === "docuboss-ai.github.io" && CARD_URLS[k]) {
+      history.replaceState(null, "", CARD_URLS[k]);
+    }
+  } catch (e) {}
+};
+document.querySelectorAll(".deck-btn").forEach(btn => {
+  btn.addEventListener("click", () => syncUrlForCard(btn.dataset.card));
+});
+
+// Open directly to this URL's dedicated card (so copied URL always matches the thumbnail!)
 try {
-  const savedCard = sessionStorage.getItem("activeCard");
-  setCard(savedCard && CARDS[savedCard] ? savedCard : "cack");
+  setCard(DEFAULT_CARD);
   const savedPane = sessionStorage.getItem("activePane");
   setPane(savedPane && document.getElementById("pane-" + savedPane) ? savedPane : "career");
 } catch (e) {
-  setCard("cack");
+  setCard(DEFAULT_CARD);
 }
 </script>
 </body>
