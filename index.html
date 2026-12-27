@@ -414,17 +414,19 @@ html, body {
 }
 
 .tabs {
-  display: flex;
-  gap: 4px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
   border-bottom: 1px solid var(--line);
-  margin: 0 -4px 16px;
-  overflow-x: auto;
+  margin: 0 0 16px;
 }
 
 .tab-btn {
   appearance: none;
   border: 0;
   background: transparent;
+  text-align: center;
+  justify-content: center;
   color: var(--ink-3);
   font-family: inherit;
   font-size: 14.5px;
@@ -825,14 +827,39 @@ html, body {
 
     <section class="panel">
       <div class="tabs" role="tablist" aria-label="프로필 정보">
-        <button class="tab-btn" role="tab" data-pane="intro" aria-selected="true">소개 · 소속</button>
+        <button class="tab-btn" role="tab" data-pane="career" aria-selected="true">학력 · 경력</button>
+        <button class="tab-btn" role="tab" data-pane="works" aria-selected="false">저술 · 출판</button>
         <button class="tab-btn" role="tab" data-pane="press" aria-selected="false">언론 보도</button>
-        <button class="tab-btn" role="tab" data-pane="career" aria-selected="false">학력 · 경력</button>
-        <button class="tab-btn" role="tab" data-pane="works" aria-selected="false">저서 · 작품</button>
       </div>
 
-      <!-- Tab 1: Intro & Roles -->
-      <div class="tab-pane active" id="pane-intro">
+      <!-- Tab 1: Education & Career (+ Intro & Affiliations at bottom) -->
+      <div class="tab-pane active" id="pane-career">
+        <h2 class="section-title">학력</h2>
+        <ul class="item-list">
+          <li><strong>Franklin University Switzerland (FUS)</strong><br>Venture Capital EMBA 졸업 (스위스 루가노)</li>
+          <li><strong>서울과학종합대학원 (aSSIST)</strong><br>AI 공학석사 졸업 (MS in AI, 2025)<br>논문 「기후위기 대응을 위한 AI와 RAG 기반 디지털 공론장: 가능성과 과제」</li>
+          <li><strong>서강대학교 영상대학원</strong><br>TV·영화과 석사과정 수료</li>
+          <li><strong>서울여자대학교</strong><br>사학과 졸업</li>
+        </ul>
+
+        <h2 class="section-title">주요 전직 · 활동</h2>
+        <ul class="item-list">
+          <li><strong>2025</strong> 경기도 미래위원회 위원 · (사)산과자연의친구 공동운영위원장</li>
+          <li><strong>2024–2025</strong> 산림청 ‘가리왕산 합리적 보전과 활용을 위한 사회적 협의체’ 민간위원</li>
+          <li><strong>2023–2025</strong> 기후·숲·생태 전문미디어 (주)플래닛03 총괄이사 · 창간멤버</li>
+          <li><strong>2019</strong> 스튜디오썬 대표이사</li>
+          <li><strong>2016</strong> 소리바다 공동대표</li>
+          <li><strong>2014 / 2009</strong> 여행전문케이블방송 폴라리스TV 대표이사</li>
+          <li><strong>2008–2011</strong> 방송통신위원회 콘텐츠·수출·융합정책 자문위원</li>
+          <li><strong>2000–</strong> (주)다큐코리아(現 디케이미디어) 설립</li>
+        </ul>
+
+        <h2 class="section-title">연구자 식별 번호</h2>
+        <div class="id-row">
+          <span class="id-pill">국가연구자번호 10882213</span>
+          <span class="id-pill">ISNI 0000 0000 3434 6094</span>
+        </div>
+
         <h2 class="section-title">소개</h2>
         <p class="bio">
           AI·기후·미디어 분야를 넘나드는 다큐멘터리 감독이자 기획자, 기업인입니다.
@@ -886,7 +913,70 @@ html, body {
         </ul>
       </div>
 
-      <!-- Tab 2: Press Coverage -->
+      <!-- Tab 2: Books, Publications & Works -->
+      <div class="tab-pane" id="pane-works">
+        <h2 class="section-title">저서 (4권)</h2>
+        <ul class="item-list">
+          <li><strong>『인문콘텐츠 입문서』</strong> (북코리아, 2006 공저)</li>
+          <li><strong>『나는 다큐멘터리로 세상을 바꾸고 싶었다』</strong> (백산서당, 2004)</li>
+          <li><strong>『김홍재, 나는 운명을 지휘한다』</strong> (김영사, 2000 · 문화관광부 권장도서)</li>
+          <li><strong>『방송가의 고집쟁이들』</strong> (1995)</li>
+        </ul>
+
+        <h2 class="section-title">출간 관련 기사 (4건)</h2>
+        <div class="press-list">
+          <a class="press-item" href="https://www.imaeil.com/page/view/2000103114534104603" target="_blank" rel="noopener">
+            <div class="press-meta"><span class="press-outlet">매일신문</span><span>2000.10.31</span></div>
+            <div class="press-title">김홍재는 인생을 어떻게 지휘했나 — 『김홍재, 나는 운명을 지휘한다』 (김영사)</div>
+            <div class="press-cta">기사 원문 보기 →</div>
+          </a>
+          <a class="press-item" href="https://www.mk.co.kr/news/etc/11563057" target="_blank" rel="noopener">
+            <div class="press-meta"><span class="press-outlet">매일경제</span><span>2000.10.27</span></div>
+            <div class="press-title">“내 꿈은 하나된 조국의 지휘자” — 화제의 책 『김홍재, 나는 운명을 지휘한다』</div>
+            <div class="press-cta">기사 원문 보기 →</div>
+          </a>
+          <a class="press-item" href="https://www.joongang.co.kr/article/753065" target="_blank" rel="noopener">
+            <div class="press-meta"><span class="press-outlet">중앙일보</span><span>2000.10</span></div>
+            <div class="press-title">조셴진에서 일본 최고의 지휘자까지 — 『김홍재, 나는 운명을 지휘한다』(김홍재·박성미)</div>
+            <div class="press-cta">기사 원문 보기 →</div>
+          </a>
+          <a class="press-item" href="https://www.joongang.co.kr/article/3981434" target="_blank" rel="noopener">
+            <div class="press-meta"><span class="press-outlet">중앙일보</span><span>2000.10.14</span></div>
+            <div class="press-title">[사람 사람] ASEM 축하공연 지휘맡은 김홍재씨 — 출간 소식</div>
+            <div class="press-cta">기사 원문 보기 →</div>
+          </a>
+        </div>
+
+        <h2 class="section-title">대표 다큐멘터리</h2>
+        <div class="work-grid">
+          <div class="work-item">
+            <div class="work-title">입국금지 (1998)</div>
+            <div class="work-note">무국적 재일동포 다큐멘터리 · 서울국제다큐멘터리영상제 ‘올해의 다큐멘터리상’</div>
+          </div>
+          <div class="work-item">
+            <div class="work-title">사이에서 (2006)</div>
+            <div class="work-note">CGV 전국 개봉 · 영화진흥위원회 다양성영화발전기여 공로상</div>
+          </div>
+          <div class="work-item">
+            <div class="work-title">맥코리아 (2012)</div>
+            <div class="work-note">CGV 개봉 · 국제투명성기구 한국본부 ‘2012 투명사회상’</div>
+          </div>
+          <div class="work-item">
+            <div class="work-title">평양에서의 8일간 (2004) · 사선에서 (2011)</div>
+            <div class="work-note">EBS 국제다큐멘터리영상제 상영 · 한국전쟁 60주년 극장 개봉작</div>
+          </div>
+        </div>
+
+        <h2 class="section-title">주요 수상</h2>
+        <ul class="item-list">
+          <li><strong>2012</strong> 국제투명성기구 한국본부 ‘투명사회상’</li>
+          <li><strong>2006</strong> 한국영화진흥위원회 다양성영화발전기여 공로상</li>
+          <li><strong>2005</strong> 제32회 한국방송대상 특수부문 대상 (도전 죽마고우)</li>
+          <li><strong>1999</strong> 제3회 서울국제다큐멘터리영상제 ‘올해의 다큐멘터리상’</li>
+        </ul>
+      </div>
+
+      <!-- Tab 3: Press Coverage -->
       <div class="tab-pane" id="pane-press">
         <h2 class="section-title">최근 주요 언론 보도 (8건)</h2>
         <div class="press-list">
@@ -1064,100 +1154,6 @@ html, body {
           </a>
         </div>
       </div>
-
-      <!-- Tab 3: Education & Career -->
-      <div class="tab-pane" id="pane-career">
-        <h2 class="section-title">학력</h2>
-        <ul class="item-list">
-          <li><strong>Franklin University Switzerland (FUS)</strong><br>Venture Capital EMBA 졸업 (스위스 루가노)</li>
-          <li><strong>서울과학종합대학원 (aSSIST)</strong><br>AI 공학석사 졸업 (MS in AI, 2025)<br>논문 「기후위기 대응을 위한 AI와 RAG 기반 디지털 공론장: 가능성과 과제」</li>
-          <li><strong>서강대학교 영상대학원</strong><br>TV·영화과 석사과정 수료</li>
-          <li><strong>서울여자대학교</strong><br>사학과 졸업</li>
-        </ul>
-
-        <h2 class="section-title">주요 전직 · 활동</h2>
-        <ul class="item-list">
-          <li><strong>2025</strong> 경기도 미래위원회 위원 · (사)산과자연의친구 공동운영위원장</li>
-          <li><strong>2024–2025</strong> 산림청 ‘가리왕산 합리적 보전과 활용을 위한 사회적 협의체’ 민간위원</li>
-          <li><strong>2023–2025</strong> 기후·숲·생태 전문미디어 (주)플래닛03 총괄이사 · 창간멤버</li>
-          <li><strong>2019</strong> 스튜디오썬 대표이사</li>
-          <li><strong>2016</strong> 소리바다 공동대표</li>
-          <li><strong>2014 / 2009</strong> 여행전문케이블방송 폴라리스TV 대표이사</li>
-          <li><strong>2008–2011</strong> 방송통신위원회 콘텐츠·수출·융합정책 자문위원</li>
-          <li><strong>2000–</strong> (주)다큐코리아(現 디케이미디어) 설립</li>
-        </ul>
-
-        <h2 class="section-title">연구자 식별 번호</h2>
-        <div class="id-row">
-          <span class="id-pill">국가연구자번호 10882213</span>
-          <span class="id-pill">ISNI 0000 0000 3434 6094</span>
-        </div>
-      </div>
-
-      <!-- Tab 4: Books, Works & Awards -->
-      <div class="tab-pane" id="pane-works">
-        <h2 class="section-title">저서 (4권)</h2>
-        <ul class="item-list">
-          <li><strong>『인문콘텐츠 입문서』</strong> (북코리아, 2006 공저)</li>
-          <li><strong>『나는 다큐멘터리로 세상을 바꾸고 싶었다』</strong> (백산서당, 2004)</li>
-          <li><strong>『김홍재, 나는 운명을 지휘한다』</strong> (김영사, 2000 · 문화관광부 권장도서)</li>
-          <li><strong>『방송가의 고집쟁이들』</strong> (1995)</li>
-        </ul>
-
-        <h2 class="section-title">출간 관련 기사 (4건)</h2>
-        <div class="press-list">
-          <a class="press-item" href="https://www.imaeil.com/page/view/2000103114534104603" target="_blank" rel="noopener">
-            <div class="press-meta"><span class="press-outlet">매일신문</span><span>2000.10.31</span></div>
-            <div class="press-title">김홍재는 인생을 어떻게 지휘했나 — 『김홍재, 나는 운명을 지휘한다』 (김영사)</div>
-            <div class="press-cta">기사 원문 보기 →</div>
-          </a>
-          <a class="press-item" href="https://www.mk.co.kr/news/etc/11563057" target="_blank" rel="noopener">
-            <div class="press-meta"><span class="press-outlet">매일경제</span><span>2000.10.27</span></div>
-            <div class="press-title">“내 꿈은 하나된 조국의 지휘자” — 화제의 책 『김홍재, 나는 운명을 지휘한다』</div>
-            <div class="press-cta">기사 원문 보기 →</div>
-          </a>
-          <a class="press-item" href="https://www.joongang.co.kr/article/753065" target="_blank" rel="noopener">
-            <div class="press-meta"><span class="press-outlet">중앙일보</span><span>2000.10</span></div>
-            <div class="press-title">조셴진에서 일본 최고의 지휘자까지 — 『김홍재, 나는 운명을 지휘한다』(김홍재·박성미)</div>
-            <div class="press-cta">기사 원문 보기 →</div>
-          </a>
-          <a class="press-item" href="https://www.joongang.co.kr/article/3981434" target="_blank" rel="noopener">
-            <div class="press-meta"><span class="press-outlet">중앙일보</span><span>2000.10.14</span></div>
-            <div class="press-title">[사람 사람] ASEM 축하공연 지휘맡은 김홍재씨 — 출간 소식</div>
-            <div class="press-cta">기사 원문 보기 →</div>
-          </a>
-        </div>
-
-        <h2 class="section-title">대표 다큐멘터리</h2>
-        <div class="work-grid">
-          <div class="work-item">
-            <div class="work-title">입국금지 (1998)</div>
-            <div class="work-note">무국적 재일동포 다큐멘터리 · 서울국제다큐멘터리영상제 ‘올해의 다큐멘터리상’</div>
-          </div>
-          <div class="work-item">
-            <div class="work-title">사이에서 (2006)</div>
-            <div class="work-note">CGV 전국 개봉 · 영화진흥위원회 다양성영화발전기여 공로상</div>
-          </div>
-          <div class="work-item">
-            <div class="work-title">맥코리아 (2012)</div>
-            <div class="work-note">CGV 개봉 · 국제투명성기구 한국본부 ‘2012 투명사회상’</div>
-          </div>
-          <div class="work-item">
-            <div class="work-title">평양에서의 8일간 (2004) · 사선에서 (2011)</div>
-            <div class="work-note">EBS 국제다큐멘터리영상제 상영 · 한국전쟁 60주년 극장 개봉작</div>
-          </div>
-        </div>
-
-        <h2 class="section-title">주요 수상</h2>
-        <ul class="item-list">
-          <li><strong>2012</strong> 국제투명성기구 한국본부 ‘투명사회상’</li>
-          <li><strong>2006</strong> 한국영화진흥위원회 다양성영화발전기여 공로상</li>
-          <li><strong>2005</strong> 제32회 한국방송대상 특수부문 대상 (도전 죽마고우)</li>
-          <li><strong>1999</strong> 제3회 서울국제다큐멘터리영상제 ‘올해의 다큐멘터리상’</li>
-        </ul>
-      </div>
-
-
     </section>
   </main>
 
@@ -1353,7 +1349,7 @@ try {
   const savedCard = sessionStorage.getItem("activeCard");
   setCard(savedCard && CARDS[savedCard] ? savedCard : "cack");
   const savedPane = sessionStorage.getItem("activePane");
-  if (savedPane && document.getElementById("pane-" + savedPane)) setPane(savedPane);
+  setPane(savedPane && document.getElementById("pane-" + savedPane) ? savedPane : "career");
 } catch (e) {
   setCard("cack");
 }
